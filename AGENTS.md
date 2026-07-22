@@ -20,8 +20,10 @@ When asked to fix or clean up Thai typography, first inspect the relevant files 
 4. **Never use `text-align: justify` or `word-spacing` on Thai text.** Since Thai doesn't space-delimit words, justify stretches the few sentence-level spaces that do exist into ugly, uneven gaps.
 5. **Never use `word-break: break-all` on Thai text — use `overflow-wrap: break-word` instead.** `break-all` ignores grapheme clusters and can split a tone mark onto a different line than its own consonant.
 6. **Pick a font actually designed for Thai** (list below), not a Latin-only font relying on auto-fallback for Thai glyphs.
+7. **Inspect every element that renders Thai text, not only `p`, `span`, and headings.** Definition terms (`dt`/`dd`), captions, blockquotes, table content, labels, and custom components can retain tracking when a Thai reset uses an incomplete selector list.
+8. **Verify that the Thai font files and requested weights are actually loaded.** A family name in `font-family` is insufficient if the import, `@font-face`, `next/font`, or local assets omit that family or the `600`/`700` weights used by the UI.
 
-## The 5 most common failure patterns
+## The 6 most common failure patterns
 
 ### 1. `letter-spacing` / Tailwind `tracking-tight`
 
@@ -83,6 +85,25 @@ Commonly added to buttons/cards to stop long text from overflowing its container
 .card-title:lang(th) { overflow-wrap: break-word; word-break: normal; }
 ```
 
+### 6. Tracking survives on an overlooked semantic element
+
+A reset scoped only to common elements can miss definition terms, captions, or custom text components. The class remains active even though the page is correctly marked as Thai.
+
+```html
+<!-- ❌ tracking survives if the Thai reset does not include dt -->
+<dt class="tracking-widest">สรุปผลลัพธ์</dt>
+```
+
+```css
+/* ✅ Baseline additions; still inspect every text-bearing element in the app */
+html:lang(th) :where(dt, dd, figcaption, caption, blockquote) {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+```
+
+Do not treat this selector list as exhaustive. Trace the effective styles for each element or component that renders Thai text.
+
 ## Do / Don't checklist
 
 | Concern | ❌ Don't | ✅ Do instead |
@@ -90,6 +111,7 @@ Commonly added to buttons/cards to stop long text from overflowing its container
 | Letter spacing | `letter-spacing`, `tracking-tight`/`tracking-wide` | `letter-spacing: normal` on all Thai text |
 | Line height | Reuse Latin heading line-height (1.0–1.2) | 1.4+ for headings, 1.6–1.8 for body |
 | Font stack | Latin font only, relying on OS fallback | Explicit Thai-capable font in the stack |
+| Font loading | Name a Thai font but omit its files or active weights | Load the Thai family and every weight the UI requests |
 | Text alignment | `text-align: justify` | `text-align: left` |
 | Word breaking | `word-break: break-all` | `overflow-wrap: break-word` |
 | Uppercase transform | Global `text-transform: uppercase` applied blindly | No effect on Thai, but check it isn't wrapping a mixed-language element unintentionally |
@@ -132,7 +154,7 @@ Always set `lang="th"` on `<html>` or on the element wrapping Thai text — the 
 
 ## Recommended Thai fonts
 
-Pick a font that lists Thai as a first-class supported script (check Google Fonts explicitly says "Thai," not just Latin with auto-fallback), and test it against a string with stacked vowels/tone marks before shipping.
+Pick a font that lists Thai as a first-class supported script (check Google Fonts explicitly says "Thai," not just Latin with auto-fallback), load the weights the UI actually uses, and test it against a string with stacked vowels/tone marks before shipping. Font choice is a design decision: propose a pairing that matches the existing Latin body/headline roles and wait for approval before changing it.
 
 | Font | Character | Best for |
 |---|---|---|
@@ -167,4 +189,4 @@ To verify whether a page's CSS is breaking Thai rendering, render this string an
 ทุกครั้งที่คุณตั้งใจทำงาน ก็ต้องรู้สึกดีขึ้นเรื่อยๆ
 ```
 
-If any vowel (ั/ึ/ื) or tone mark (่/้) appears detached from its consonant, lines collide, or spacing looks randomly uneven — inspect the element for a stray `tracking-*` class or `letter-spacing` value first (inherited from a shared component or theme). That's the fix in the large majority of cases; check `line-height` and `font-family` next if the issue persists.
+If any vowel (ั/ึ/ื) or tone mark (่/้) appears detached from its consonant, lines collide, or spacing looks randomly uneven — inspect the element for a stray `tracking-*` class or `letter-spacing` value first (inherited from a shared component or theme). Check semantic elements such as `dt`/`dd` that may be absent from reset selectors. Then verify `line-height`, the effective rendered font, and whether every requested Thai font weight was loaded.

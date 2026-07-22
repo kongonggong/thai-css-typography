@@ -194,6 +194,8 @@ rendering, then wait for my explicit approval before editing any file.
 | ระยะตัวอักษร | `letter-spacing`, `tracking-tight`, `tracking-wide` | `letter-spacing: normal`, `tracking-normal` |
 | ระยะบรรทัด | ค่าแบบหัวข้อ Latin `1.0–1.2` | หัวข้อ `1.4+`, เนื้อหา `1.6–1.8` |
 | ฟอนต์ | ฟอนต์ Latin เพียงตัวเดียว | IBM Plex Sans Thai, Noto Sans Thai หรือฟอนต์ไทยอื่น |
+| การโหลดฟอนต์ | มีชื่อฟอนต์ไทยใน stack แต่ไม่ได้โหลดไฟล์หรือน้ำหนักที่ใช้ | โหลด family และน้ำหนัก `400`/`500`/`600`/`700` ตามที่ UI เรียกใช้จริง |
+| Semantic elements | reset เฉพาะ `p`, `span`, heading | ตรวจ `dt`, `dd`, caption, label, table และ custom component ด้วย |
 | การจัดย่อหน้า | `text-align: justify` | `text-align: left` |
 | การตัดบรรทัด | `word-break: break-all` | `overflow-wrap: break-word` |
 
@@ -260,12 +262,48 @@ module.exports = {
 };
 ```
 
+## Troubleshooting
+
+### แก้ tracking แล้ว แต่ข้อความไทยยังห่างผิดปกติ
+
+ตรวจ element จริงใน DevTools อย่าดูเฉพาะ heading หรือ paragraph เพราะ semantic element อื่นอาจไม่อยู่ใน Thai reset:
+
+```html
+<!-- Regression example: tracking-widest survives when dt is missing from the reset -->
+<dt class="tracking-widest">สรุปผลลัพธ์</dt>
+```
+
+```css
+/* Baseline only — inspect every text-bearing element in the project */
+html:lang(th) :where(dt, dd, figcaption, caption, blockquote) {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+```
+
+Selector list นี้ไม่ใช่รายการที่ครบทุกกรณี ต้องตรวจ computed `letter-spacing` ของ element หรือ component ที่แสดงข้อความไทยจริง
+
+### ระยะห่างถูกแล้ว แต่รูปทรงฟอนต์ยังดูแปลก
+
+ตรวจว่า browser โหลดฟอนต์ไทยจริง ไม่ได้ fallback ไปฟอนต์ของระบบ และโหลดน้ำหนักที่ class ใช้อยู่ เช่น `font-semibold` ต้องมีน้ำหนัก `600`, `font-bold` ต้องมี `700`
+
+ตัวอย่างการจับคู่โดยรักษาบทบาทของฟอนต์ Latin เดิม:
+
+```css
+--font-body: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
+--font-heading: "Newsreader", "Noto Serif Thai", serif;
+```
+
+การเลือกคู่ฟอนต์เป็น design decision ให้ agent เสนอทางเลือกและรอ approve ก่อนเปลี่ยน
+
 ## Checklist ก่อนส่งงาน
 
 - [ ] ตั้ง `lang="th"` บนหน้าเว็บหรือ element ที่มีข้อความไทย
 - [ ] ไม่ใช้ `tracking-tight`, `tracking-wide` หรือ `tracking-widest`
 - [ ] ใช้ line-height อย่างน้อย `1.4` สำหรับหัวข้อ และ `1.6–1.8` สำหรับเนื้อหา
 - [ ] ระบุฟอนต์ที่รองรับภาษาไทยอย่างชัดเจน
+- [ ] โหลดไฟล์ฟอนต์ไทยและน้ำหนักที่ UI ใช้จริง
+- [ ] ตรวจ semantic elements เช่น `dt`, `dd`, `figcaption`, `caption` และ custom components
 - [ ] ไม่ใช้ `text-align: justify`, `word-spacing` หรือ `word-break: break-all`
 - [ ] ทดสอบทั้งหน้าจอ desktop และ mobile
 
