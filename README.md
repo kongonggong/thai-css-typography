@@ -1,6 +1,6 @@
 <div align="center">
 
-# Thai CSS Typography
+# 🇹🇭 Thai CSS Typography
 
 **ให้ AI สร้างเว็บภาษาไทยโดยไม่ทำสระและวรรณยุกต์ลอย**
 
