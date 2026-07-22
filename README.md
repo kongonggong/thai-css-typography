@@ -276,3 +276,9 @@ module.exports = {
 ```
 
 หากสระ `ั` `ึ` `ื` หรือวรรณยุกต์ `่` `้` ดูแยกจากพยัญชนะ ให้ตรวจ `tracking-*` หรือ `letter-spacing` ก่อน จากนั้นตรวจ `line-height` และ `font-family`
+
+---
+
+## Project policies
+
+[README](README.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE) · [Security](SECURITY.md)
