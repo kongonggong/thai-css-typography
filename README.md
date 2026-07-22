@@ -88,24 +88,23 @@ h1:lang(th) {
 คัดลอก prompt นี้ไปวางใน Codex หรือ Claude Code ได้เลย:
 
 ```text
-ติดตั้ง Thai CSS Typography จาก
-https://github.com/kongonggong/thai-css-typography ให้โปรเจกต์นี้
+Install Thai CSS Typography from
+https://github.com/kongonggong/thai-css-typography in this project.
 
-- ถ้าใช้ Codex: ติดตั้ง skill ไว้ที่
-  .agents/skills/thai-typography-fix/SKILL.md และนำกฎจาก AGENTS.md
-  ของต้นทางมารวมกับ AGENTS.md ที่ root ของโปรเจกต์
-- ถ้าใช้ Claude Code: ติดตั้ง skill ไว้ที่
-  .claude/skills/thai-typography-fix/SKILL.md
-- ถ้ามีไฟล์เดิมอยู่แล้ว ห้ามเขียนทับทั้งไฟล์ ให้สำรองและรวมเนื้อหาที่จำเป็น
-- อย่าแก้ source code ของแอปในขั้นตอนติดตั้ง
-- ตรวจว่า skill ถูกค้นพบได้ แล้วสรุปไฟล์ที่เพิ่มหรือแก้ไข
+- Codex: install the skill at .agents/skills/thai-typography-fix/SKILL.md
+  and merge the source AGENTS.md rules into the project-root AGENTS.md.
+- Claude Code: install the skill at
+  .claude/skills/thai-typography-fix/SKILL.md.
+- Preserve existing files: back them up and merge; never overwrite them wholesale.
+- Do not modify application source code during installation.
+- Verify skill discovery and summarize all added or changed files.
 ```
 
 เมื่อติดตั้งเสร็จ ใช้ prompt นี้ให้ agent ตรวจและแก้โค้ดทันที:
 
 ```text
-ใช้ thai-typography-fix ตรวจและแก้ typography ภาษาไทยทั้งโปรเจกต์
-แก้ปัญหาเชิงกลให้เลย และสรุปรายการที่ต้องตรวจด้วยตนเอง
+Use thai-typography-fix to audit and fix Thai typography across this project.
+Apply mechanical fixes and summarize items that need manual review.
 ```
 
 ### Codex
@@ -125,7 +124,7 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 จากนั้นเรียก skill โดยระบุชื่อใน prompt:
 
 ```text
-ใช้ $thai-typography-fix ตรวจและแก้ CSS ภาษาไทยใน src/components
+Use $thai-typography-fix to audit and fix Thai CSS in src/components.
 ```
 
 ### Cursor, Windsurf และ Cline
@@ -133,8 +132,8 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 คัดลอก `AGENTS.md` ไปไว้ที่ root ของโปรเจกต์ แล้วสั่ง agent เช่น:
 
 ```text
-สร้าง hero section ภาษาไทยด้วย Tailwind และตรวจ typography ตาม AGENTS.md
-ห้ามให้สระหรือวรรณยุกต์แยกจากพยัญชนะ และต้องรองรับหน้าจอมือถือ
+Build a Thai Tailwind hero section and follow AGENTS.md typography rules.
+Keep vowels and tone marks attached to consonants and support mobile screens.
 ```
 
 ### Claude Skill
@@ -181,7 +180,7 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 หรือสั่งด้วยภาษาธรรมชาติให้ Claude เรียก skill อัตโนมัติ:
 
 ```text
-ช่วยแก้ CSS ภาษาไทยใน src/components ให้สระและวรรณยุกต์แสดงผลถูกต้อง
+Fix Thai CSS in src/components so vowels and tone marks render correctly.
 ```
 
 เมื่อทำงานเสร็จ skill จะสรุปว่าแก้อะไรในไฟล์ใด และรายการใดถูก flag ไว้ให้ตรวจด้วยตนเอง
