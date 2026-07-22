@@ -1,40 +1,35 @@
+<div align="center">
+
 # Thai CSS Typography
 
-คู่มือ CSS และ Tailwind สำหรับแสดงผลข้อความภาษาไทยในเว็บที่สร้างด้วย AI ให้สระและวรรณยุกต์ซ้อนกันอย่างถูกต้อง พร้อมลดปัญหาตัวอักษรลอย ระยะห่างผิดปกติ และข้อความถูกตัดกลางพยางค์
+**ให้ AI สร้างเว็บภาษาไทยโดยไม่ทำสระและวรรณยุกต์ลอย**
 
-## ไฟล์ในโปรเจกต์
+กฎ CSS และ Tailwind สำหรับ coding agent เพื่อให้ข้อความไทยอ่านง่าย ระยะบรรทัดพอดี และตัดคำอย่างเหมาะสม
 
-- `AGENTS.md` — กฎสำหรับ coding agent เช่น Codex, Cursor, Windsurf และ Cline
-- `thai-typography/SKILL.md` — กฎชุดเดียวกันในรูปแบบ Claude Skills
+![Thai typography](https://img.shields.io/badge/Thai-typography-2563eb)
+![CSS and Tailwind](https://img.shields.io/badge/CSS%20%2B%20Tailwind-ready-06b6d4)
+![Coding agents](https://img.shields.io/badge/Coding%20agents-ready-22c55e)
 
-## วิธีใช้กับ Codex, Cursor, Windsurf และ Cline
+[Before / After](#before--after) · [ติดตั้ง](#ติดตั้ง) · [กฎสำคัญ](#กฎสำคัญ) · [ตัวอย่าง](#ตัวอย่างใช้งาน) · [ทดสอบ](#ข้อความสำหรับทดสอบ)
 
-1. คัดลอก `AGENTS.md` ไปไว้ที่ root ของโปรเจกต์เว็บ
-2. เปิดโปรเจกต์นั้นด้วย coding agent ที่ใช้งาน
-3. สั่งให้ agent สร้างหรือแก้หน้าเว็บที่มีภาษาไทย โดยระบุ `lang="th"` ให้กับหน้าเว็บหรือ element ที่เกี่ยวข้อง
-4. ก่อนส่งงาน ให้ agent ตรวจ CSS/Tailwind ตาม checklist ใน `AGENTS.md`
+</div>
 
-ตัวอย่าง prompt:
+---
 
-```text
-สร้าง hero section ภาษาไทยด้วย Tailwind และตรวจ typography ตาม AGENTS.md
-ห้ามให้สระหรือวรรณยุกต์แยกจากพยัญชนะ และต้องรองรับหน้าจอมือถือ
-```
+AI มักนำ typography pattern ของภาษาอังกฤษมาใช้กับภาษาไทย เช่น `tracking-tight`, line-height ที่แคบ, `text-align: justify` หรือ `word-break: break-all` ซึ่งอาจทำให้สระและวรรณยุกต์ดูผิดตำแหน่ง บรรทัดชนกัน หรือเกิดช่องว่างไม่สม่ำเสมอ
 
-## วิธีใช้เป็น Claude Skill
+Repository นี้มีคำแนะนำสองรูปแบบ:
 
-คัดลอกโฟลเดอร์ `thai-typography` ไปยังตำแหน่ง Skills ที่ Claude รองรับ โดยคงชื่อไฟล์ `SKILL.md` ไว้ จากนั้นเรียกใช้เมื่อสร้าง ตรวจ หรือแก้ CSS/Tailwind ที่มีข้อความภาษาไทย
-
-ตัวอย่าง prompt:
-
-```text
-ตรวจ component นี้ด้วย skill thai-typography และแก้ Tailwind class
-ที่ทำให้ข้อความภาษาไทยแสดงผลผิดปกติ
-```
+| ใช้กับ | ไฟล์ |
+|---|---|
+| Codex, Cursor, Windsurf, Cline และ coding agent ที่อ่านกฎโปรเจกต์ | [`AGENTS.md`](AGENTS.md) |
+| Claude Skills | [`thai-typography/SKILL.md`](thai-typography/SKILL.md) |
 
 ## Before / After
 
-### Before — รูปแบบที่มักเกิดจากการใช้กฎของภาษาอังกฤษกับข้อความไทย
+### Before
+
+รูปแบบที่มักเกิดจากการนำกฎของภาษาอังกฤษมาใช้กับข้อความไทยโดยตรง:
 
 ```html
 <h1 class="hero-title">เริ่มต้นสิ่งใหม่วันนี้</h1>
@@ -44,17 +39,24 @@
 ```css
 .hero-title,
 .article {
-  font-family: "Inter", sans-serif; /* ไม่มีฟอนต์ไทยที่ระบุชัดเจน */
-  letter-spacing: -0.03em;          /* สระและวรรณยุกต์อาจดูหลุด */
-  line-height: 1.1;                 /* พื้นที่แนวตั้งแคบเกินไป */
-  text-align: justify;              /* ช่องว่างอาจถูกยืดผิดปกติ */
-  word-break: break-all;            /* อาจตัดกลางกลุ่มอักษรไทย */
+  font-family: "Inter", sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-align: justify;
+  word-break: break-all;
 }
 ```
 
-ผลที่อาจพบ: สระหรือวรรณยุกต์ดูแยกจากพยัญชนะ บรรทัดชิดกันเกินไป และช่องว่างในย่อหน้าไม่สม่ำเสมอ
+ผลที่อาจพบ:
 
-### After — กำหนดกฎสำหรับภาษาไทยโดยตรง
+- สระหรือวรรณยุกต์ดูแยกจากพยัญชนะ
+- หัวบรรทัดและท้ายบรรทัดชนกัน
+- ช่องว่างในย่อหน้าไม่สม่ำเสมอ
+- ข้อความอาจถูกตัดกลางกลุ่มอักษรไทย
+
+### After
+
+ระบุภาษา ฟอนต์ และกฎการจัดบรรทัดสำหรับข้อความไทยโดยตรง:
 
 ```html
 <h1 lang="th" class="hero-title">เริ่มต้นสิ่งใหม่วันนี้</h1>
@@ -77,26 +79,59 @@ h1:lang(th) {
 }
 ```
 
-ผลลัพธ์: สระและวรรณยุกต์วางตำแหน่งสัมพันธ์กับพยัญชนะได้ดีขึ้น มีพื้นที่ระหว่างบรรทัดเพียงพอ และตัดบรรทัดได้เหมาะสมกว่า
+ผลลัพธ์: สระและวรรณยุกต์สัมพันธ์กับพยัญชนะได้ดีขึ้น มีพื้นที่ระหว่างบรรทัดเพียงพอ และตัดบรรทัดได้เหมาะสมกว่า
 
-### Before / After สำหรับ Tailwind
+## ติดตั้ง
 
-```html
-<!-- Before -->
-<h1 class="font-sans text-5xl font-bold tracking-tight leading-none">
-  เริ่มต้นสิ่งใหม่วันนี้
-</h1>
+### Codex, Cursor, Windsurf และ Cline
 
-<!-- After -->
-<h1
-  lang="th"
-  class="font-thai text-5xl font-bold tracking-normal leading-[1.4]"
->
-  เริ่มต้นสิ่งใหม่วันนี้
-</h1>
+รันคำสั่งนี้ที่ root ของโปรเจกต์เว็บ:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/AGENTS.md -o AGENTS.md
 ```
 
-## ตัวอย่าง CSS
+หากโปรเจกต์มี `AGENTS.md` อยู่แล้ว ให้นำเนื้อหาจากไฟล์ใน repository นี้ไปรวมกับกฎเดิมแทนการเขียนทับ
+
+จากนั้นสั่ง agent เช่น:
+
+```text
+สร้าง hero section ภาษาไทยด้วย Tailwind และตรวจ typography ตาม AGENTS.md
+ห้ามให้สระหรือวรรณยุกต์แยกจากพยัญชนะ และต้องรองรับหน้าจอมือถือ
+```
+
+### Claude Skill
+
+คัดลอกโฟลเดอร์ `thai-typography` ไปยังตำแหน่ง Skills ที่ Claude รองรับ โดยคงชื่อ `SKILL.md` ไว้ หรือดาวน์โหลดไฟล์ด้วยคำสั่ง:
+
+```bash
+mkdir -p thai-typography
+curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/thai-typography/SKILL.md \
+  -o thai-typography/SKILL.md
+```
+
+ตัวอย่าง prompt:
+
+```text
+ตรวจ component นี้ด้วย skill thai-typography และแก้ Tailwind class
+ที่ทำให้ข้อความภาษาไทยแสดงผลผิดปกติ
+```
+
+## กฎสำคัญ
+
+| หัวข้อ | ไม่ควรใช้ | ควรใช้ |
+|---|---|---|
+| ระยะตัวอักษร | `letter-spacing`, `tracking-tight`, `tracking-wide` | `letter-spacing: normal`, `tracking-normal` |
+| ระยะบรรทัด | ค่าแบบหัวข้อ Latin `1.0–1.2` | หัวข้อ `1.4+`, เนื้อหา `1.6–1.8` |
+| ฟอนต์ | ฟอนต์ Latin เพียงตัวเดียว | IBM Plex Sans Thai, Noto Sans Thai หรือฟอนต์ไทยอื่น |
+| การจัดย่อหน้า | `text-align: justify` | `text-align: left` |
+| การตัดบรรทัด | `word-break: break-all` | `overflow-wrap: break-word` |
+
+ตั้ง `lang="th"` บน `<html>` หรือ element ที่มีข้อความไทยเสมอ ไม่เช่นนั้น selector `:lang(th)` จะไม่ทำงาน
+
+## ตัวอย่างใช้งาน
+
+### CSS เริ่มต้น
 
 ```css
 :root {
@@ -120,26 +155,15 @@ h3:lang(th) {
 }
 ```
 
-```html
-<html lang="th">
-  <body>
-    <h1>ออกแบบประสบการณ์ที่อ่านง่ายสำหรับทุกคน</h1>
-    <p>ทุกครั้งที่คุณตั้งใจทำงาน ก็ต้องรู้สึกดีขึ้นเรื่อยๆ</p>
-  </body>
-</html>
-```
-
-## ตัวอย่าง Tailwind
-
-อย่าใส่ `tracking-tight`, `tracking-wide` หรือ `tracking-widest` ให้ element ที่มีข้อความไทย
+### Tailwind Before / After
 
 ```html
-<!-- ไม่ควรใช้: tracking-tight อาจรบกวนสระและวรรณยุกต์ -->
-<h1 lang="th" class="text-5xl font-bold tracking-tight leading-tight">
+<!-- Before: tracking และ line-height แคบเกินไปสำหรับภาษาไทย -->
+<h1 class="font-sans text-5xl font-bold tracking-tight leading-none">
   เริ่มต้นสิ่งใหม่วันนี้
 </h1>
 
-<!-- ควรใช้: ระยะตัวอักษรปกติและ line-height ที่มีพื้นที่เพียงพอ -->
+<!-- After -->
 <h1
   lang="th"
   class="font-thai text-5xl font-bold tracking-normal leading-[1.4]"
@@ -152,7 +176,7 @@ h3:lang(th) {
 </p>
 ```
 
-ตัวอย่างตั้งค่า font ใน `tailwind.config.js`:
+ตั้งค่า `font-thai` ใน `tailwind.config.js`:
 
 ```js
 module.exports = {
@@ -168,15 +192,17 @@ module.exports = {
 
 ## Checklist ก่อนส่งงาน
 
-- ตั้ง `lang="th"` บน `<html>` หรือ element ที่มีข้อความไทย
-- ไม่ใช้ `letter-spacing` หรือ Tailwind `tracking-*` กับข้อความไทย ยกเว้น `tracking-normal`
-- ใช้ `line-height` อย่างน้อยประมาณ `1.4` สำหรับหัวข้อ และ `1.6–1.8` สำหรับเนื้อหา
-- ระบุฟอนต์ที่รองรับภาษาไทย เช่น IBM Plex Sans Thai, Noto Sans Thai, Sarabun, Prompt หรือ Kanit
-- ไม่ใช้ `text-align: justify`, `word-spacing` หรือ `word-break: break-all`
-- ใช้ `overflow-wrap: break-word` หรือ Tailwind `break-words` เมื่อจำเป็น
+- [ ] ตั้ง `lang="th"` บนหน้าเว็บหรือ element ที่มีข้อความไทย
+- [ ] ไม่ใช้ `tracking-tight`, `tracking-wide` หรือ `tracking-widest`
+- [ ] ใช้ line-height อย่างน้อย `1.4` สำหรับหัวข้อ และ `1.6–1.8` สำหรับเนื้อหา
+- [ ] ระบุฟอนต์ที่รองรับภาษาไทยอย่างชัดเจน
+- [ ] ไม่ใช้ `text-align: justify`, `word-spacing` หรือ `word-break: break-all`
+- [ ] ทดสอบทั้งหน้าจอ desktop และ mobile
 
-ข้อความสำหรับทดสอบการซ้อนสระและวรรณยุกต์:
+## ข้อความสำหรับทดสอบ
 
 ```text
 ทุกครั้งที่คุณตั้งใจทำงาน ก็ต้องรู้สึกดีขึ้นเรื่อยๆ
 ```
+
+หากสระ `ั` `ึ` `ื` หรือวรรณยุกต์ `่` `้` ดูแยกจากพยัญชนะ ให้ตรวจ `tracking-*` หรือ `letter-spacing` ก่อน จากนั้นตรวจ `line-height` และ `font-family`
