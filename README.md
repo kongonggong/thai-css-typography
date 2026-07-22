@@ -32,6 +32,70 @@
 ที่ทำให้ข้อความภาษาไทยแสดงผลผิดปกติ
 ```
 
+## Before / After
+
+### Before — รูปแบบที่มักเกิดจากการใช้กฎของภาษาอังกฤษกับข้อความไทย
+
+```html
+<h1 class="hero-title">เริ่มต้นสิ่งใหม่วันนี้</h1>
+<p class="article">ทุกครั้งที่คุณตั้งใจทำงาน ก็ต้องรู้สึกดีขึ้นเรื่อยๆ</p>
+```
+
+```css
+.hero-title,
+.article {
+  font-family: "Inter", sans-serif; /* ไม่มีฟอนต์ไทยที่ระบุชัดเจน */
+  letter-spacing: -0.03em;          /* สระและวรรณยุกต์อาจดูหลุด */
+  line-height: 1.1;                 /* พื้นที่แนวตั้งแคบเกินไป */
+  text-align: justify;              /* ช่องว่างอาจถูกยืดผิดปกติ */
+  word-break: break-all;            /* อาจตัดกลางกลุ่มอักษรไทย */
+}
+```
+
+ผลที่อาจพบ: สระหรือวรรณยุกต์ดูแยกจากพยัญชนะ บรรทัดชิดกันเกินไป และช่องว่างในย่อหน้าไม่สม่ำเสมอ
+
+### After — กำหนดกฎสำหรับภาษาไทยโดยตรง
+
+```html
+<h1 lang="th" class="hero-title">เริ่มต้นสิ่งใหม่วันนี้</h1>
+<p lang="th" class="article">ทุกครั้งที่คุณตั้งใจทำงาน ก็ต้องรู้สึกดีขึ้นเรื่อยๆ</p>
+```
+
+```css
+:lang(th) {
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+}
+
+h1:lang(th) {
+  line-height: 1.4;
+}
+```
+
+ผลลัพธ์: สระและวรรณยุกต์วางตำแหน่งสัมพันธ์กับพยัญชนะได้ดีขึ้น มีพื้นที่ระหว่างบรรทัดเพียงพอ และตัดบรรทัดได้เหมาะสมกว่า
+
+### Before / After สำหรับ Tailwind
+
+```html
+<!-- Before -->
+<h1 class="font-sans text-5xl font-bold tracking-tight leading-none">
+  เริ่มต้นสิ่งใหม่วันนี้
+</h1>
+
+<!-- After -->
+<h1
+  lang="th"
+  class="font-thai text-5xl font-bold tracking-normal leading-[1.4]"
+>
+  เริ่มต้นสิ่งใหม่วันนี้
+</h1>
+```
+
 ## ตัวอย่าง CSS
 
 ```css
