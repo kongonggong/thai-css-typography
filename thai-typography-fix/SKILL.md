@@ -1,6 +1,6 @@
 ---
 name: thai-typography-fix
-description: Fix mechanical Thai CSS typography bugs in source files, including tracking or letter-spacing, tight line-height, justify, word-spacing, break-all, missing hyphens, missing lang="th", and missing underline offset. Flag font choice and bold-weight decisions for manual review instead of changing them silently. Use when the user asks to fix, correct, or clean up Thai typography or CSS.
+description: Audit and propose fixes for mechanical Thai CSS typography bugs, including tracking or letter-spacing, tight line-height, justify, word-spacing, break-all, missing hyphens, missing lang="th", and missing underline offset. Always require explicit user approval after presenting the proposed changes and before editing any file. Flag font choice and bold-weight decisions for manual review. Use when the user asks to fix, correct, or clean up Thai typography or CSS.
 ---
 
 # Thai Typography Fix
@@ -18,7 +18,7 @@ Treat `$ARGUMENTS` as an optional file path or glob. If it is empty, scan the cu
 
 ## 1. Classify every finding
 
-**Auto-fix directly** (mechanical, no design judgment involved):
+**Propose as mechanical fixes** (no design judgment involved):
 - `tracking-*` / `letter-spacing: <value>` on Thai text → remove the class, or set `letter-spacing: normal`.
 - `line-height` under 1.4 (headings) / 1.6 (body) on Thai text → raise to 1.4 / 1.7 respectively, matching whatever unit style (Tailwind class vs raw CSS) the file already uses.
 - `text-align: justify` on Thai text → `text-align: left;` and add `text-wrap: pretty;` if the codebase already uses `text-wrap` elsewhere (don't introduce a new CSS feature dependency the project doesn't otherwise use — check first).
@@ -33,15 +33,24 @@ Treat `$ARGUMENTS` as an optional file path or glob. If it is empty, scan the cu
 - `font-weight: bold` / `font-bold` / `700+` on Thai text → `/* TODO(thai-typography): confirm the loaded Thai font actually ships a bold weight — otherwise the browser fakes it and distorts stacked vowels/tone marks */`
 - `text-transform: uppercase` shared across a mixed EN/TH class → `/* TODO(thai-typography): verify this uppercase rule isn't unintentionally targeting the Thai portion of mixed text */`
 
-Rationale for the split: picking a brand font or confirming which font weights are actually loaded is a design/asset decision this command can't verify from source alone — silently rewriting it could ship something that looks "fixed" but is wrong. Everything in the auto-fix list is purely mechanical and safe to apply without asking.
+Rationale for the split: picking a brand font or confirming which font weights are actually loaded is a design/asset decision this command can't verify from source alone — silently rewriting it could ship something that looks "fixed" but is wrong.
 
-## 2. Apply edits
+## 2. Propose and request approval
+
+- Present a numbered change plan grouped by file. Include locations, current behavior, proposed replacements, and TODO comments that would be inserted.
+- Ask the user to approve all changes or specific numbered items.
+- Treat the initial request to "fix" as authorization to audit only, not authorization to edit.
+- Do not use Edit, Write, apply_patch, formatters, generators, or any command that changes files before explicit approval.
+- If approval is partial or ambiguous, apply nothing beyond the clearly approved items and ask about the rest.
+
+## 3. Apply approved edits
 
 - Use the Edit tool per file, preserving existing indentation/quote style/formatting conventions of that file.
 - Keep each edit minimal and scoped to the flagged line(s) — don't reformat surrounding code.
 - If the same fix (e.g. `letter-spacing: normal`) needs to go in many files, apply it file by file rather than in one giant diff, so the summary stays traceable.
+- Before editing, confirm the target content has not changed since the proposal. If it has, stop and request approval for a refreshed plan.
 
-## 3. Report
+## 4. Report
 
 End with a summary like:
 

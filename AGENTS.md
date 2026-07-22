@@ -10,6 +10,10 @@ Thai also **does not put spaces between words** — spaces only appear between s
 
 ## The rules (apply these to any element containing Thai text)
 
+### Approval gate for fixes
+
+When asked to fix or clean up Thai typography, first inspect the relevant files using read-only tools and present a numbered change plan. Do not edit files, run formatters, or insert TODO comments until the user explicitly approves the proposed changes. The initial request to fix is authorization to audit, not approval to edit. Apply only the approved items; if approval is partial or ambiguous, ask before making any additional change.
+
 1. **Never apply `letter-spacing` or Tailwind `tracking-*` to Thai text** — not `tracking-tight`, not `tracking-wide`, not a manual negative/positive value. Both directions detach vowels/tone marks from their consonant.
 2. **Use taller `line-height` than you would for Latin text**: 1.4+ for Thai headings, 1.6–1.8 for Thai body text. Thai vowels/tone marks need vertical room above and below the consonant that Latin line-height defaults don't provide.
 3. **Always declare an explicit Thai-capable font in the stack.** Never let Thai glyphs fall through to whatever Thai font happens to be installed on the user's OS (Leelawadee UI on Windows, Thonburi on Mac, Noto Sans Thai on Android/Linux) — each has different metrics, so the same page looks inconsistently "loose" or "tight" across devices.

@@ -100,11 +100,11 @@ https://github.com/kongonggong/thai-css-typography in this project.
 - Verify skill discovery and summarize all added or changed files.
 ```
 
-เมื่อติดตั้งเสร็จ ใช้ prompt นี้ให้ agent ตรวจและแก้โค้ดทันที:
+เมื่อติดตั้งเสร็จ ใช้ prompt นี้ให้ agent ตรวจและเสนอแผนแก้ก่อนรออนุมัติ:
 
 ```text
-Use thai-typography-fix to audit and fix Thai typography across this project.
-Apply mechanical fixes and summarize items that need manual review.
+Use thai-typography-fix to audit Thai typography across this project.
+Propose a numbered fix plan, then wait for my explicit approval before editing.
 ```
 
 ### Codex
@@ -124,7 +124,8 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 จากนั้นเรียก skill โดยระบุชื่อใน prompt:
 
 ```text
-Use $thai-typography-fix to audit and fix Thai CSS in src/components.
+Use $thai-typography-fix to audit Thai CSS in src/components.
+Propose fixes and wait for my approval before editing.
 ```
 
 ### Cursor, Windsurf และ Cline
@@ -138,7 +139,7 @@ Keep vowels and tone marks attached to consonants and support mobile screens.
 
 ### Claude Skill
 
-Skill นี้ตรวจและแก้ปัญหาเชิงกล เช่น `tracking-*`, line-height ที่แคบ, `justify`, `break-all`, `lang="th"` ที่หายไป และ underline ที่ไม่มี offset ส่วนการเลือกฟอนต์หรือการยืนยันว่ามีไฟล์น้ำหนัก bold จริงจะถูกทำเครื่องหมาย `TODO` ไว้ให้ตรวจเอง
+Skill นี้ตรวจปัญหาเชิงกล เช่น `tracking-*`, line-height ที่แคบ, `justify`, `break-all`, `lang="th"` ที่หายไป และ underline ที่ไม่มี offset จากนั้นจะแสดงแผนแก้และรอให้ผู้ใช้ approve ก่อนแตะไฟล์เสมอ ส่วนการเลือกฟอนต์หรือการยืนยันว่ามีไฟล์น้ำหนัก bold จริงจะถูกเสนอเป็น `TODO` ให้ตรวจเอง
 
 #### ติดตั้งเฉพาะโปรเจกต์
 
@@ -180,10 +181,11 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 หรือสั่งด้วยภาษาธรรมชาติให้ Claude เรียก skill อัตโนมัติ:
 
 ```text
-Fix Thai CSS in src/components so vowels and tone marks render correctly.
+Audit Thai CSS in src/components. Propose fixes for correct vowel and tone-mark
+rendering, then wait for my explicit approval before editing any file.
 ```
 
-เมื่อทำงานเสร็จ skill จะสรุปว่าแก้อะไรในไฟล์ใด และรายการใดถูก flag ไว้ให้ตรวจด้วยตนเอง
+หลังตรวจเสร็จ skill จะแสดงรายการแก้แบบมีหมายเลข สามารถตอบ `Approve all proposed changes.` หรืออนุมัติเฉพาะบางหมายเลขได้ เมื่อแก้เสร็จจึงจะสรุปว่าแก้อะไรในไฟล์ใด และรายการใดถูก flag ไว้ให้ตรวจด้วยตนเอง
 
 ## กฎสำคัญ
 
