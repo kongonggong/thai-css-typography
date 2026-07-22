@@ -23,7 +23,7 @@ Repository นี้มีคำแนะนำสองรูปแบบ:
 | ใช้กับ | ไฟล์ |
 |---|---|
 | Codex, Cursor, Windsurf, Cline และ coding agent ที่อ่านกฎโปรเจกต์ | [`AGENTS.md`](AGENTS.md) |
-| Claude Skills | [`thai-typography/SKILL.md`](thai-typography/SKILL.md) |
+| Claude Code — แก้ปัญหา typography ภาษาไทยในไฟล์โดยตรง | [`thai-typography-fix/SKILL.md`](thai-typography-fix/SKILL.md) |
 
 ## Before / After
 
@@ -102,20 +102,52 @@ curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/mai
 
 ### Claude Skill
 
-คัดลอกโฟลเดอร์ `thai-typography` ไปยังตำแหน่ง Skills ที่ Claude รองรับ โดยคงชื่อ `SKILL.md` ไว้ หรือดาวน์โหลดไฟล์ด้วยคำสั่ง:
+Skill นี้ตรวจและแก้ปัญหาเชิงกล เช่น `tracking-*`, line-height ที่แคบ, `justify`, `break-all`, `lang="th"` ที่หายไป และ underline ที่ไม่มี offset ส่วนการเลือกฟอนต์หรือการยืนยันว่ามีไฟล์น้ำหนัก bold จริงจะถูกทำเครื่องหมาย `TODO` ไว้ให้ตรวจเอง
+
+#### ติดตั้งเฉพาะโปรเจกต์
+
+รันที่ root ของโปรเจกต์ที่ต้องการใช้:
 
 ```bash
-mkdir -p thai-typography
-curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/thai-typography/SKILL.md \
-  -o thai-typography/SKILL.md
+mkdir -p .claude/skills/thai-typography-fix
+curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/thai-typography-fix/SKILL.md \
+  -o .claude/skills/thai-typography-fix/SKILL.md
 ```
 
-ตัวอย่าง prompt:
+เหมาะสำหรับแชร์ skill ให้ทุกคนในทีมผ่าน Git โดย commit โฟลเดอร์ `.claude/skills/thai-typography-fix` เข้า repository ของโปรเจกต์
+
+#### ติดตั้งสำหรับผู้ใช้
+
+ใช้ได้กับทุกโปรเจกต์บนเครื่องของผู้ใช้คนปัจจุบัน:
+
+```bash
+mkdir -p ~/.claude/skills/thai-typography-fix
+curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/thai-typography-fix/SKILL.md \
+  -o ~/.claude/skills/thai-typography-fix/SKILL.md
+```
+
+#### วิธีเรียกใช้
+
+เรียกตรวจทั้งโปรเจกต์:
 
 ```text
-ตรวจ component นี้ด้วย skill thai-typography และแก้ Tailwind class
-ที่ทำให้ข้อความภาษาไทยแสดงผลผิดปกติ
+/thai-typography-fix
 ```
+
+ระบุไฟล์หรือ path ที่ต้องการแก้:
+
+```text
+/thai-typography-fix src/components/Hero.tsx
+/thai-typography-fix "src/**/*.{tsx,css}"
+```
+
+หรือสั่งด้วยภาษาธรรมชาติให้ Claude เรียก skill อัตโนมัติ:
+
+```text
+ช่วยแก้ CSS ภาษาไทยใน src/components ให้สระและวรรณยุกต์แสดงผลถูกต้อง
+```
+
+เมื่อทำงานเสร็จ skill จะสรุปว่าแก้อะไรในไฟล์ใด และรายการใดถูก flag ไว้ให้ตรวจด้วยตนเอง
 
 ## กฎสำคัญ
 
