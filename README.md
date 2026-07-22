@@ -83,17 +83,54 @@ h1:lang(th) {
 
 ## ติดตั้ง
 
-### Codex, Cursor, Windsurf และ Cline
+### ⚡ ติดตั้งง่าย สำหรับคนขี้เกียจ
+
+คัดลอก prompt นี้ไปวางใน Codex หรือ Claude Code ได้เลย:
+
+```text
+ติดตั้ง Thai CSS Typography จาก
+https://github.com/kongonggong/thai-css-typography ให้โปรเจกต์นี้
+
+- ถ้าใช้ Codex: ติดตั้ง skill ไว้ที่
+  .agents/skills/thai-typography-fix/SKILL.md และนำกฎจาก AGENTS.md
+  ของต้นทางมารวมกับ AGENTS.md ที่ root ของโปรเจกต์
+- ถ้าใช้ Claude Code: ติดตั้ง skill ไว้ที่
+  .claude/skills/thai-typography-fix/SKILL.md
+- ถ้ามีไฟล์เดิมอยู่แล้ว ห้ามเขียนทับทั้งไฟล์ ให้สำรองและรวมเนื้อหาที่จำเป็น
+- อย่าแก้ source code ของแอปในขั้นตอนติดตั้ง
+- ตรวจว่า skill ถูกค้นพบได้ แล้วสรุปไฟล์ที่เพิ่มหรือแก้ไข
+```
+
+เมื่อติดตั้งเสร็จ ใช้ prompt นี้ให้ agent ตรวจและแก้โค้ดทันที:
+
+```text
+ใช้ thai-typography-fix ตรวจและแก้ typography ภาษาไทยทั้งโปรเจกต์
+แก้ปัญหาเชิงกลให้เลย และสรุปรายการที่ต้องตรวจด้วยตนเอง
+```
+
+### Codex
 
 รันคำสั่งนี้ที่ root ของโปรเจกต์เว็บ:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/AGENTS.md -o AGENTS.md
+
+mkdir -p .agents/skills/thai-typography-fix
+curl -fsSL https://raw.githubusercontent.com/kongonggong/thai-css-typography/main/thai-typography-fix/SKILL.md \
+  -o .agents/skills/thai-typography-fix/SKILL.md
 ```
 
 หากโปรเจกต์มี `AGENTS.md` อยู่แล้ว ให้นำเนื้อหาจากไฟล์ใน repository นี้ไปรวมกับกฎเดิมแทนการเขียนทับ
 
-จากนั้นสั่ง agent เช่น:
+จากนั้นเรียก skill โดยระบุชื่อใน prompt:
+
+```text
+ใช้ $thai-typography-fix ตรวจและแก้ CSS ภาษาไทยใน src/components
+```
+
+### Cursor, Windsurf และ Cline
+
+คัดลอก `AGENTS.md` ไปไว้ที่ root ของโปรเจกต์ แล้วสั่ง agent เช่น:
 
 ```text
 สร้าง hero section ภาษาไทยด้วย Tailwind และตรวจ typography ตาม AGENTS.md
